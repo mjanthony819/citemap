@@ -3,3 +3,6 @@ __pycache__/
 *.log
 shots/*.mp4
 video/
+store/**/.relate.lock
+store/**/.relate.writer
+store/**/wal/

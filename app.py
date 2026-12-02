@@ -2,8 +2,8 @@
 import json, numpy as np, pandas as pd, relate
 from flask import Flask, request, render_template_string
 app = Flask(__name__)
-db = relate.connect("store/citemap.relate", read_only=True)
-cats = pd.read_csv("data/arxiv/mapping/labelidx2arxivcategeory.csv.gz")["arxiv category"].values
+db = relate.connect("store/citemap.relate")  # opened writable only so the engine can create its WAL; app never writes
+cats = json.load(open("categories.json"))
 nodes = np.load("pred_nodes.npy"); P = np.load("pred_probs.npy").astype(np.float32); pos = {int(v): i for i, v in enumerate(nodes)}
 THR = json.load(open("results.json"))["features + Relate neighbourhood"]["abstain_threshold"]
 Q = lambda q, **p: db.execute(q, p).fetchall()
