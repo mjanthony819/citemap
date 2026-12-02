@@ -7,7 +7,7 @@ CiteMap puts a citation graph into a [Relate](https://relatedb.ai) store and use
 
 ## How Relate is used, and why
 
-- **Mode: single on-disk store** at `store/citemap.relate` (persistent, committed to this repo, about 3 MB, so judges can open it without rebuilding).
+- **Mode: directory.** Relate keeps the graph as a persistent store directory at `store/citemap.relate/` (parquet files plus manifest, committed to this repo, about 3 MB, so judges can open it without rebuilding). `relate.connect("store/citemap.relate")` opens it.
 - `build_graph.py` writes `(:Paper {idx, year, area, label, split, mag_id})-[:CITES]->(:Paper)` with `UNWIND` batch `CREATE` and an index on `Paper.idx`.
 - `train.py` does **not** read edges from the raw OGB files. It reads the graph back out of Relate with Cypher (`MATCH (a:Paper)-[:CITES]->(b:Paper)`), builds neighbourhood features from those results, then trains.
 - `app.py` runs live Cypher per request: outgoing citations, incoming citations, and a count of neighbour areas (`MATCH (p)-[:CITES]-(q) RETURN q.area, count(*)`).
