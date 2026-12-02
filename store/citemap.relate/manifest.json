@@ -1,0 +1,78 @@
+{
+  "format_version": 5,
+  "next_node_id": 60000,
+  "next_rel_id": 156253,
+  "checkpoint_lsn": 188,
+  "commit_ts": 188,
+  "node_parts": [
+    {
+      "path": "nodes/0-262144-3d8cb1f8ea6a74f6c8dae2287c73c355.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 60000,
+      "bytes": 1299147
+    }
+  ],
+  "rel_parts": [
+    {
+      "path": "relationships/0-262144-5d951e1749f0920f409d93d29afecd8b.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 156253,
+      "bytes": 1944940
+    }
+  ],
+  "bytes_per_node": 21.65245,
+  "bytes_per_rel": 12.447377010361402,
+  "codec": "parquet",
+  "indexes": [
+    {
+      "name": "paper_idx",
+      "label": "Paper",
+      "property": "idx"
+    }
+  ],
+  "constraints": [],
+  "theater": {
+    "databases": {
+      "neo4j": [
+        25,
+        false
+      ],
+      "system": [
+        25,
+        false
+      ],
+      "system_ontologies": [
+        25,
+        false
+      ]
+    },
+    "index_details": {
+      "paper_idx": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Paper"
+        ],
+        "properties": [
+          "idx"
+        ],
+        "with_properties": []
+      }
+    },
+    "index_options": {
+      "paper_idx": {}
+    },
+    "graph_types": {},
+    "current_graph_type": {
+      "node_types": [],
+      "edge_types": [],
+      "constraints": [],
+      "drop_constraint_names": []
+    },
+    "derived_constraints": {}
+  },
+  "query_engine": "in-memory",
+  "write_engine": "local"
+}

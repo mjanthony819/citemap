@@ -1,0 +1,16 @@
+{
+  "features only": {
+    "valid_acc": 0.5662,
+    "test_acc": 0.5436,
+    "abstain_threshold": 0.7,
+    "test_coverage": 0.3516,
+    "test_acc_when_answering": 0.7835
+  },
+  "features + Relate neighbourhood": {
+    "valid_acc": 0.6279,
+    "test_acc": 0.5997,
+    "abstain_threshold": 0.62,
+    "test_coverage": 0.5003,
+    "test_acc_when_answering": 0.7849
+  }
+}

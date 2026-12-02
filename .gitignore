@@ -1,0 +1,5 @@
+data/
+__pycache__/
+*.log
+shots/*.mp4
+video/
